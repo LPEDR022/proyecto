@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmación de Compra</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #0a0a0a, #000);
+            color: #e8e8e8;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+```
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+        background: #121212;
+        border: 1px solid #2a2a2a;
+        border-radius: 18px;
+        padding: 40px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 0 25px rgba(0, 255, 127, 0.15);
+    }
+
+    .icon {
+        width: 90px;
+        height: 90px;
+        fill: #00ff9d;
+        filter: drop-shadow(0 0 8px rgba(0, 255, 127, 0.6));
+        margin-bottom: 20px;
+        animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.9; }
+    }
+
+    h1 {
+        color: #00ff9d;
+        margin-bottom: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    p {
+        color: #bbb;
+        font-size: 1.05em;
+    }
+
+    .resumen {
+        background: rgba(0, 255, 127, 0.1);
+        border-left: 4px solid #00ff9d;
+        padding: 14px;
+        border-radius: 8px;
+        margin: 25px 0;
+        text-align: left;
+    }
+
+    .resumen p {
+        margin: 8px 0;
+        color: #ddd;
+    }
+
+    .botones {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .botones a {
+        text-decoration: none;
+        color: #fff;
+        background: linear-gradient(90deg, #00c46a, #007f4d);
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .botones a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 15px rgba(0, 255, 127, 0.5);
+    }
+
+    .botones a.secundario {
+        background: linear-gradient(90deg, #007bff, #00d4ff);
+    }
+
+    .botones a.peligro {
+        background: linear-gradient(90deg, #ff4c4c, #c70039);
+    }
+
+    footer {
+        margin-top: 40px;
+        font-size: 0.9em;
+        color: #777;
+    }
+
+    @media (max-width: 480px) {
+        .card { padding: 25px; }
+        .botones a { font-size: 0.95em; }
+    }
+    </style>
+    ```
+
+</head>
+<body>
+
+<div class="card">
+    <!-- Ícono SVG de éxito profesional -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24">
+        <path d="M12 0C5.372 0 0 5.373 0 12s5.372 12 12 12
+                 12-5.373 12-12S18.628 0 12 0zm-1.2 17.4l-4.2-4.2
+                 1.692-1.692L10.8 13.99l6.108-6.108L18.6 9.573l-7.8 7.827z"/>
+    </svg>
+
+    ```
+    <h1>¡Compra Confirmada! 🎉</h1>
+    <p>Tu pedido ha sido procesado con éxito. En breve recibirás un correo con los detalles.</p>
+
+    <!-- Resumen del pedido -->
+    <div class="resumen">
+        <p><strong>Pedido N°:</strong> <span th:text="${pedido.id}">12345</span></p>
+        <p><strong>Cliente:</strong> <span th:text="${pedido.cliente}">Juan Pérez</span></p>
+        <p><strong>Total:</strong> Q <span th:text="${pedido.total}">250.00</span></p>
+        <p><strong>Fecha:</strong> <span th:text="${#dates.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}">25/10/2025</span></p>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="botones">
+        <a th:href="@{/pedidos/detalle/{id}(id=${pedido.id})}">📦 Ver Detalles del Pedido</a>
+        <a th:href="@{/productos}" class="secundario">🛍️ Seguir Comprando</a>
+        <a th:href="@{/carrito}" class="secundario">🛒 Ir al Carrito</a>
+        <a th:href="@{/soporte}" class="peligro">💬 Contactar Soporte</a>
+    </div>
+    ```
+
+</div>
+
+<footer>
+    © 2025 Tienda Pro — Gracias por tu compra 💚
+</footer>
+
+</body>
+</html>
